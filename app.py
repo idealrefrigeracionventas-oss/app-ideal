@@ -4,7 +4,7 @@ from io import BytesIO
 from reportlab.lib.pagesizes import A4
 from reportlab.pdfgen import canvas
 
-app = Flask(_name_)
+app = Flask(__name__)
 app.secret_key = os.environ.get("SECRET_KEY", "mi-negocio-secreto-2026-xyz")
 
 ADMIN_EMAIL = os.environ.get("ADMIN_EMAIL", "idealrefrigeria.ventas@gmail.com")
@@ -82,5 +82,5 @@ def logout():
     session.clear()
     return redirect("/")
 
-if _name_ == "_main_":
+if __name__ == "_main_":
     app.run(host="0.0.0.0", port=int(os.environ.get("PORT", 5000)))
